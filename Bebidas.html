@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Drinks Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* BASE */
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe4ec, #ffd6e0);
+    overflow-x:hidden;
+}
+
+/* ANIMACIONES ESQUINAS */
+body::before, body::after{
+    content:"";
+    position:fixed;
+    width:200px;
+    height:200px;
+    background: radial-gradient(circle, #ff4d88, transparent);
+    opacity:0.2;
+    z-index:0;
+    animation: float 6s infinite ease-in-out;
+}
+
+body::before{
+    top:-50px;
+    left:-50px;
+}
+
+body::after{
+    bottom:-50px;
+    right:-50px;
+    animation-delay:3s;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(20px);}
+}
+
+/* HERO */
+.hero{
+    height:250px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url("Imagenes/3.5.webp") center/cover;
+    filter:blur(6px) brightness(0.7);
+}
+
+.hero h1{
+    position:relative;
+    color:white;
+    font-family:'Playfair Display', serif;
+    font-size:3.2rem;
+    letter-spacing:3px;
+    animation: fadeDown 1s ease;
+}
+
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* CONTENEDOR */
+.contenedor{
+    width:85%;
+    margin:60px auto;
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+    position:relative;
+    z-index:1;
+}
+
+/* PRODUCTO */
+.producto{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:15px 20px;
+    border-radius:20px;
+
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    transition:0.4s;
+
+    opacity:0;
+    transform:translateY(50px);
+}
+
+/* ANIMACIÓN ENTRADA */
+.producto.show{
+    opacity:1;
+    transform:translateY(0);
+    animation: bounce 0.6s;
+}
+
+@keyframes bounce{
+    0%{transform:translateY(40px);}
+    60%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+/* HOVER */
+.producto:hover{
+    transform:scale(1.03);
+    box-shadow:0 15px 35px rgba(255,77,136,0.3);
+}
+
+/* IMAGEN */
+.img img{
+    width:120px;
+    height:90px;
+    object-fit:cover;
+    border-radius:12px;
+    transition:0.3s;
+}
+
+.producto:hover img{
+    transform:scale(1.1);
+}
+
+/* INFO */
+.info{
+    flex:1;
+}
+
+.nombre{
+    font-family:'Playfair Display', serif;
+    font-size:1.4rem;
+    color:black;
+}
+
+.desc{
+    font-size:0.95rem;
+    color:#444;
+    margin-top:5px;
+}
+
+/* LINEA */
+.linea{
+    height:2px;
+    width:0%;
+    background:#ff4d88;
+    margin-top:10px;
+    transition:0.4s;
+}
+
+.producto:hover .linea{
+    width:100%;
+}
+
+/* PRECIO */
+.precio{
+    font-weight:bold;
+    font-size:1.3rem;
+    color:#ff4d88;
+}
+
+/* BOTÓN */
+.inicio{
+    text-align:center;
+    margin:60px 0;
+}
+
+.inicio a{
+    background: linear-gradient(45deg, #ff4d88, #ff80ab);
+    color:white;
+    padding:14px 40px;
+    text-decoration:none;
+    border-radius:30px;
+    font-size:1.2rem;
+    transition:0.4s;
+    box-shadow:0 0 15px rgba(255,77,136,0.4);
+}
+
+.inicio a:hover{
+    background:black;
+    box-shadow:0 0 25px rgba(255,77,136,0.8);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>DRINKS MENU</h1>
+</div>
+
+<div class="contenedor">
+
+<div class="producto">
+    <div class="img"><img src="Imagenes/jugos.jpg"></div>
+    <div class="info">
+        <div class="nombre">Natural Juice</div>
+        <div class="desc">Fresh fruit juice made daily with natural ingredients.</div>
+        <div class="linea"></div>
+    </div>
+    <div class="precio">$1.00</div>
+</div>
+
+<div class="producto">
+    <div class="img"><img src="Imagenes/batidos.jpg"></div>
+    <div class="info">
+        <div class="nombre">Milkshake</div>
+        <div class="desc">Creamy milkshake with chocolate, vanilla or strawberry flavor.</div>
+        <div class="linea"></div>
+    </div>
+    <div class="precio">$1.50</div>
+</div>
+
+<div class="producto">
+    <div class="img"><img src="Imagenes/3.10.jpg"></div>
+    <div class="info">
+        <div class="nombre">Soft Drink</div>
+        <div class="desc">Cold soda in different flavors.</div>
+        <div class="linea"></div>
+    </div>
+    <div class="precio">$0.75</div>
+</div>
+
+<div class="producto">
+    <div class="img"><img src="Imagenes/cafe caliente.jpg"></div>
+    <div class="info">
+        <div class="nombre">Coffee</div>
+        <div class="desc">Hot brewed coffee with rich aroma.</div>
+        <div class="linea"></div>
+    </div>
+    <div class="precio">$0.75</div>
+</div>
+
+<div class="producto">
+    <div class="img"><img src="Imagenes/cafe aromatico 1.jpg"></div>
+    <div class="info">
+        <div class="nombre">Tea</div>
+        <div class="desc">Hot tea with natural herbs.</div>
+        <div class="linea"></div>
+    </div>
+    <div class="precio">$0.50</div>
+</div>
+
+<div class="producto">
+    <div class="img"><img src="Imagenes/zalamero.jpg"></div>
+    <div class="info">
+        <div class="nombre">Smoothie</div>
+        <div class="desc">Blended fruit smoothie with ice and milk.</div>
+        <div class="linea"></div>
+    </div>
+    <div class="precio">$1.50</div>
+</div>
+
+</div>
+
+<div class="inicio">
+    <a href="index.html.html">BACK</a>
+</div>
+
+<script>
+
+/* ANIMACIÓN SCROLL */
+const items = document.querySelectorAll('.producto');
+
+function mostrar(){
+    const trigger = window.innerHeight * 0.85;
+
+    items.forEach(item => {
+        const top = item.getBoundingClientRect().top;
+
+        if(top < trigger){
+            item.classList.add('show');
+        }
+    });
+}
+
+window.addEventListener('scroll', mostrar);
+window.addEventListener('load', mostrar);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Premium Desserts</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* BASE */
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe4ec, #ffd6e0);
+    overflow-x:hidden;
+}
+
+/* BURBUJAS */
+body::before, body::after{
+    content:"";
+    position:fixed;
+    width:250px;
+    height:250px;
+    background: radial-gradient(circle, #ff4d88, transparent);
+    opacity:0.2;
+    animation: float 8s infinite ease-in-out;
+}
+body::before{ top:-60px; left:-60px; }
+body::after{ bottom:-60px; right:-60px; animation-delay:4s; }
+
+@keyframes float{
+    50%{ transform:translateY(30px);}
+}
+
+/* HERO */
+.hero{
+    height:260px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url("Imagenes/2.1.jpg") center/cover;
+    filter:blur(6px) brightness(0.6);
+}
+
+.hero h1{
+    position:relative;
+    color:white;
+    font-family:'Playfair Display';
+    font-size:3.5rem;
+    letter-spacing:4px;
+}
+
+/* FILTROS */
+.filtros{
+    text-align:center;
+    margin:30px;
+}
+
+.filtros button{
+    border:none;
+    margin:5px;
+    padding:10px 20px;
+    border-radius:20px;
+    background:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.filtros button:hover{
+    background:#ff4d88;
+    color:white;
+}
+
+/* CONTENEDOR */
+.contenedor{
+    width:85%;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+/* TARJETAS */
+.producto{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:20px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(12px);
+    transition:0.4s;
+
+    opacity:0;
+    transform:translateY(50px);
+}
+
+.producto.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.producto:hover{
+    transform:scale(1.04);
+    box-shadow:0 15px 40px rgba(255,77,136,0.3);
+}
+
+/* TAG */
+.tag{
+    position:absolute;
+    background:#ff4d88;
+    color:white;
+    padding:3px 10px;
+    font-size:0.7rem;
+    border-radius:10px;
+    top:10px;
+    right:10px;
+}
+
+/* IMG */
+.img{
+    position:relative;
+}
+
+.img img{
+    width:130px;
+    height:100px;
+    border-radius:12px;
+    object-fit:cover;
+}
+
+/* INFO */
+.info{
+    flex:1;
+}
+
+.nombre{
+    font-family:'Playfair Display';
+    font-size:1.5rem;
+}
+
+.desc{
+    font-size:0.95rem;
+    color:#444;
+}
+
+/* PRECIO */
+.precio{
+    font-weight:bold;
+    color:#ff4d88;
+    font-size:1.3rem;
+}
+
+/* BOTÓN */
+.inicio{
+    text-align:center;
+    margin:60px;
+}
+
+.inicio a{
+    padding:15px 45px;
+    background:linear-gradient(45deg,#ff4d88,#ff80ab);
+    color:white;
+    border-radius:30px;
+    text-decoration:none;
+    box-shadow:0 0 20px rgba(255,77,136,0.5);
+}
+
+.inicio a:hover{
+    background:black;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>DESSERTS</h1>
+</div>
+
+<div class="filtros">
+    <button onclick="filtrar('all')">All</button>
+    <button onclick="filtrar('cake')">Cakes</button>
+    <button onclick="filtrar('cold')">Cold</button>
+    <button onclick="filtrar('sweet')">Bakery</button>
+</div>
+
+<div class="contenedor">
+
+<div class="producto" data-cat="cold">
+    <div class="img"><span class="tag">Popular</span><img src="Imagenes/2.2.jpg"></div>
+    <div class="info"><div class="nombre">Gelatin</div><div class="desc">Various fruit flavors.</div></div>
+    <div class="precio">$0.50</div>
+</div>
+
+<div class="producto" data-cat="cold">
+    <div class="img"><img src="Imagenes/2.3.jpg"></div>
+    <div class="info"><div class="nombre">Rice Pudding</div><div class="desc">Milk, cinnamon and honey.</div></div>
+    <div class="precio">$1.00</div>
+</div>
+
+<div class="producto" data-cat="cold">
+    <div class="img"><img src="Imagenes/2.4.webp"></div>
+    <div class="info"><div class="nombre">Flan</div><div class="desc">Classic caramel dessert.</div></div>
+    <div class="precio">$1.00</div>
+</div>
+
+<div class="producto" data-cat="cake">
+    <div class="img"><span class="tag">Top</span><img src="Imagenes/2.5.webp"></div>
+    <div class="info"><div class="nombre">Three Milk Cake</div><div class="desc">Soft and creamy.</div></div>
+    <div class="precio">$1.75</div>
+</div>
+
+<div class="producto" data-cat="sweet">
+    <div class="img"><img src="Imagenes/2.6.webp"></div>
+    <div class="info"><div class="nombre">Donut</div><div class="desc">Sweet glazed dough.</div></div>
+    <div class="precio">$0.75</div>
+</div>
+
+<div class="producto" data-cat="cake">
+    <div class="img"><img src="Imagenes/2.7.avif"></div>
+    <div class="info"><div class="nombre">Chocolate Cake</div><div class="desc">Rich chocolate flavor.</div></div>
+    <div class="precio">$1.75</div>
+</div>
+
+<div class="producto" data-cat="cake">
+    <div class="img"><img src="Imagenes/2.8.jpg"></div>
+    <div class="info"><div class="nombre">Vanilla Cake</div><div class="desc">Soft and creamy.</div></div>
+    <div class="precio">$1.50</div>
+</div>
+
+<div class="producto" data-cat="cold">
+    <div class="img"><img src="Imagenes/2.9.jpg"></div>
+    <div class="info"><div class="nombre">Ice Cream</div><div class="desc">Cold dessert with flavors.</div></div>
+    <div class="precio">$1.00</div>
+</div>
+
+<div class="producto" data-cat="sweet">
+    <div class="img"><img src="Imagenes/2.10.avif"></div>
+    <div class="info"><div class="nombre">Brownies</div><div class="desc">Soft chocolate squares.</div></div>
+    <div class="precio">$1.25</div>
+</div>
+
+<div class="producto" data-cat="sweet">
+    <div class="img"><img src="Imagenes/2.11.jpg"></div>
+    <div class="info"><div class="nombre">Cookies</div><div class="desc">Crispy with chocolate chips.</div></div>
+    <div class="precio">$1.00</div>
+</div>
+
+<div class="producto" data-cat="cake">
+    <div class="img"><img src="Imagenes/2.12.jpg"></div>
+    <div class="info"><div class="nombre">Cheesecake</div><div class="desc">Creamy and smooth.</div></div>
+    <div class="precio">$1.75</div>
+</div>
+
+<div class="producto" data-cat="cold">
+    <div class="img"><img src="Imagenes/2.13.webp"></div>
+    <div class="info"><div class="nombre">Fresh Fruit</div><div class="desc">Healthy seasonal fruits.</div></div>
+    <div class="precio">$1.50</div>
+</div>
+
+</div>
+
+<div class="inicio">
+    <a href="index.html.html">BACK</a>
+</div>
+
+<script>
+
+/* SCROLL */
+const items = document.querySelectorAll('.producto');
+
+function mostrar(){
+    const trigger = window.innerHeight * 0.85;
+    items.forEach(item=>{
+        if(item.getBoundingClientRect().top < trigger){
+            item.classList.add('show');
+        }
+    });
+}
+window.addEventListener('scroll', mostrar);
+window.addEventListener('load', mostrar);
+
+/* FILTRO */
+function filtrar(cat){
+    items.forEach(item=>{
+        item.style.display = (cat==='all' || item.dataset.cat===cat) ? 'flex' : 'none';
+    });
+}
+
+</script>
+
+</body>
+</html>++++++++++++++++++++++++++++++++++++++++++++++++++++++

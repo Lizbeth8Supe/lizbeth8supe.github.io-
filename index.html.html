@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lizbeth Delights</title>
+
+<!-- FONTS MÁS ELEGANTES -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe4ec, #ffd6e0);
+    color:#222;
+    overflow-x:hidden;
+}
+
+/* DECOR */
+.decor{
+    position:fixed;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    filter:blur(100px);
+    z-index:-1;
+    animation:float 8s ease-in-out infinite;
+}
+
+.decor1{ top:-80px; left:-80px; background:#ffb3c6; }
+.decor2{ bottom:-80px; right:-80px; background:#ffc2d1; }
+.decor3{ top:50%; left:-100px; background:#ffd6e055; animation-delay:2s; }
+.decor4{ bottom:30%; right:-100px; background:#ffe4ec55; animation-delay:3s; }
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(30px);}
+}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:15px 40px;
+    backdrop-filter:blur(10px);
+    background:rgba(255,255,255,0.7);
+    z-index:1000;
+}
+
+.logo{
+    font-family:'Great Vibes', cursive;
+    font-size:2rem;
+    color:#000;
+}
+
+.nav-links a{
+    margin-left:20px;
+    text-decoration:none;
+    color:#333;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#ff4d88;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(255,182,193,0.5), rgba(255,182,193,0.8)),
+               url("Imagenes/2.jpg") center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.titulo{
+    backdrop-filter:blur(10px);
+    background:rgba(255,255,255,0.65);
+    padding:50px;
+    border-radius:20px;
+    animation:fadeUp 1s ease;
+}
+
+.titulo h1{
+    font-family:'Great Vibes', cursive;
+    font-size:4.5rem;
+    color:#000;
+}
+
+.titulo p{
+    font-family:'Playfair Display', serif;
+    font-size:1.4rem;
+    color:#444;
+    margin-top:10px;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:25px;
+    padding:14px 40px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d88;
+    color:white;
+    font-weight:500;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 5px 20px rgba(255,77,136,0.4);
+}
+
+/* SECTION */
+.seccion{
+    padding:100px 20px;
+    text-align:center;
+}
+
+.seccion h2{
+    font-family:'Playfair Display', serif;
+    font-size:2.8rem;
+    color:#000;
+    margin-bottom:30px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    width:85%;
+    margin:auto;
+}
+
+/* CARDS */
+.item{
+    position:relative;
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.4s;
+    background:white;
+    border:1px solid #ffd6e0;
+}
+
+.item:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+
+.cuadro{
+    height:250px;
+    transition:0.5s;
+}
+
+.item:hover .cuadro{
+    transform:scale(1.15);
+}
+
+/* OVERLAY */
+.overlay{
+    position:absolute;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    transition:0.4s;
+}
+
+.item:hover .overlay{
+    opacity:1;
+}
+
+.overlay h3{
+    color:white;
+    font-size:2rem;
+    font-family:'Playfair Display', serif;
+}
+
+.overlay button{
+    margin-top:10px;
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d88;
+    color:white;
+    cursor:pointer;
+}
+
+.overlay button:hover{
+    background:white;
+    color:#ff4d88;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:20px;
+    background:#ffb3c6;
+    color:#333;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="decor decor1"></div>
+<div class="decor decor2"></div>
+<div class="decor decor3"></div>
+<div class="decor decor4"></div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Lizbeth Delights</div>
+    <div class="nav-links">
+        <a href="#menu">Menu</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="titulo">
+        <h1>Lizbeth Delights 🍽️</h1>
+        <p>Delicious flavors crafted with love</p>
+        <button class="btn" onclick="scrollToMenu()">Explore Menu</button>
+    </div>
+</div>
+
+<!-- MENU -->
+<div class="seccion" id="menu">
+    <h2>Our Menu</h2>
+
+    <div class="grid">
+
+        <div class="item">
+            <div class="cuadro" style="background:url('Imagenes/2.jpg') center/cover;"></div>
+            <div class="overlay">
+                <h3>Food</h3>
+                <a href="Comida.html"><button>View</button></a>
+            </div>
+        </div>
+
+        <div class="item">
+            <div class="cuadro" style="background:url('Imagenes/3.webp') center/cover;"></div>
+            <div class="overlay">
+                <h3>Drinks</h3>
+                <a href="Bebidas.html"><button>View</button></a>
+            </div>
+        </div>
+
+        <div class="item">
+            <div class="cuadro" style="background:url('Imagenes/4.webp') center/cover;"></div>
+            <div class="overlay">
+                <h3>Desserts</h3>
+                <a href="Postres.html"><button>View</button></a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="footer">
+    © 2026 Lizbeth Delights
+</div>
+
+<script>
+function scrollToMenu(){
+    document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
